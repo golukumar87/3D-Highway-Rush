@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Highway Drive</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="game-wrapper" aria-label="3D Highway Drive game">
+        <section class="score-bar" aria-label="Game status">
+            <div class="score-item">
+                <span class="score-label">SCORE</span>
+                <span class="score-value" id="score">0</span>
+            </div>
+            <div class="score-item">
+                <img src="assets/images/pickups/coin.svg" class="coin-icon" alt="">
+                <span class="score-value" id="coins">0</span>
+            </div>
+            <div class="score-item compact fuel-status">
+                <img src="assets/images/pickups/fuel.svg" class="hud-icon fuel-icon" alt="">
+                <span class="score-value" id="fuel">100</span>
+            </div>
+            <div class="score-item compact">
+                <span class="score-label">LEVEL</span>
+                <span class="score-value" id="level">1</span>
+            </div>
+            <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause game" title="Pause">II</button>
+        </section>
+
+        <section class="game-area">
+            <div class="game-canvas-container">
+                <canvas id="gameCanvas"></canvas>
+
+                <div class="start-screen" id="startScreen">
+                    <div class="brand-lockup">
+                        <div class="game-title">3D Highway Drive</div>
+                        <div class="game-subtitle">Dodge traffic, collect coins, and survive the rush.</div>
+                    </div>
+
+                    <div class="menu-container">
+                        <button class="play-btn" id="playBtn" type="button">Start Game</button>
+
+                        <div class="difficulty-section">
+                            <p class="difficulty-label">Difficulty</p>
+                            <div class="option-buttons" role="group" aria-label="Difficulty">
+                                <button class="diff-btn active" data-diff="easy" type="button">Easy</button>
+                                <button class="diff-btn" data-diff="medium" type="button">Medium</button>
+                                <button class="diff-btn" data-diff="hard" type="button">Hard</button>
+                            </div>
+                        </div>
+
+                        <div class="difficulty-section">
+                            <p class="difficulty-label">Garage</p>
+                            <div class="option-buttons" role="group" aria-label="Car selection">
+                                <button class="car-btn active" data-car="playerBlue" type="button">Blue</button>
+                                <button class="car-btn" data-car="playerRed" type="button">Red</button>
+                                <button class="car-btn" data-car="playerGreen" type="button">Sport</button>
+                            </div>
+                        </div>
+
+                        <div class="difficulty-section">
+                            <p class="difficulty-label">Road Mode</p>
+                            <div class="option-buttons" role="group" aria-label="Road mode">
+                                <button class="mode-btn active" data-mode="clear" type="button">Clear</button>
+                                <button class="mode-btn" data-mode="night" type="button">Night</button>
+                                <button class="mode-btn" data-mode="rain" type="button">Rain</button>
+                            </div>
+                        </div>
+
+                        <div class="game-stats">
+                            <div class="stat-item">
+                                <span>Best</span>
+                                <span class="stat-value" id="highScore">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Last</span>
+                                <span class="stat-value" id="lastScore">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="loading-section" id="loadingSection">
+                        <div class="loading-text" id="loadingText">Loading assets...</div>
+                        <div class="loading-bar">
+                            <div class="loading-progress" id="loadingProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <p>Move with Left/Right arrows, A/D, touch, or the on-screen controls.</p>
+                        <p>Space triggers nitro. P pauses the game.</p>
+                        <p>Fuel cans keep the run alive. Any crash with traffic ends the game.</p>
+                        <p>Close dodges earn near-miss bonuses.</p>
+                    </div>
+                </div>
+
+                <div class="pause-screen" id="pauseScreen" hidden>
+                    <div class="panel-title">Paused</div>
+                    <button class="action-btn" id="resumeBtn" type="button">Resume</button>
+                    <button class="action-btn secondary" id="pauseMenuBtn" type="button">Main Menu</button>
+                </div>
+
+                <div class="game-over-screen" id="gameOverScreen" hidden>
+                    <div class="game-over-title">Game Over</div>
+                    <div class="result-stats">
+                        <div class="result-item">
+                            <span>Final Score</span>
+                            <span class="result-value" id="finalScore">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Coins</span>
+                            <span class="result-value" id="finalCoins">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Distance</span>
+                            <span><span class="result-value" id="distance">0</span> m</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Time</span>
+                            <span><span class="result-value" id="timeSurvived">0</span> s</span>
+                        </div>
+                    </div>
+                    <div class="game-over-buttons">
+                        <button class="action-btn" id="restartBtn" type="button">Play Again</button>
+                        <button class="action-btn secondary" id="menuBtn" type="button">Main Menu</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="touch-controls" aria-label="Mobile controls">
+                <button class="touch-btn" id="leftBtn" type="button" aria-label="Move left">&lt;</button>
+                <button class="touch-btn nitro" id="nitroBtn" type="button" aria-label="Nitro boost">NITRO</button>
+                <button class="touch-btn" id="rightBtn" type="button" aria-label="Move right">&gt;</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="preload" aria-hidden="true">
+        <img id="playerCarImg" src="assets/images/vehicles/player-car.svg" alt="">
+        <img id="opponentCar1" src="assets/images/vehicles/traffic-red.svg" alt="">
+        <img id="opponentCar2" src="assets/images/vehicles/traffic-truck.svg" alt="">
+        <img id="opponentCar3" src="assets/images/vehicles/traffic-sport.svg" alt="">
+        <img id="tree1" src="assets/images/scenery/roadside-tree.svg" alt="">
+        <img id="coinImg" src="assets/images/pickups/coin.svg" alt="">
+        <img id="fuelImg" src="assets/images/pickups/fuel.svg" alt="">
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
